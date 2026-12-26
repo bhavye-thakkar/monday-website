@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="blog" style="--h: 165">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I made Monday’s jelly page with three.js</title>
+<meta name="description" content="How the jelly on Monday’s page works: shapes made of distances, one canvas under real text, and what it took to make it move the right way.">
+<!--@head-->
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/blog.css">
+<script type="module" src="/src/blog.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the post</a>
+<!--@nav-->
+<main id="main">
+<article>
+  <header class="lead">
+    <h1>How I made this jelly page</h1>
+    <p>Monday’s front page is full of jelly. It wobbles, it splits, and it turns into a padlock when there’s something to guard. Here’s what’s inside.</p>
+    <p class="byline">By the maker of Monday, <time datetime="2026-12-25">25 December 2026</time></p>
+  </header>
+
+  <figure>
+    <img src="/blog/pieces.webp" width="1440" height="810" alt="The List-keeper, a green jelly tick in a striped scarf, with four small pieces of itself around it. They have become a DJ, a Reader, a Foreman and a Researcher." loading="lazy">
+    <figcaption>One hard tug and it splits. Each helper gets its own job.</figcaption>
+  </figure>
+
+  <h2>Where the look came from</h2>
+  <p>I saw a jelly landing page on <a href="https://21st.dev" target="_blank" rel="noopener">21st.dev</a> and wanted that feeling for Monday. I didn’t have its source, so I could only look at it from outside. So the shapes and the shader are my own. Under them sits open-source work: the library three.js, a routine adapted from Mapbox’s tiny-sdf that measures the giant letters, and two fonts, Bagel Fat One and Figtree.</p>
+
+  <h2>A shape is a question</h2>
+  <p>There are no 3D models on the page. Each shape is a small function with one question to answer: how far is this point from the surface? Below zero means you’re inside. That’s called a signed distance field, and you can build a lot out of a few of them. This is Monday’s own body:</p>
+<pre class="gloss"><code>body: (x, y, z) =&gt;
+  box(x, y - 0.05, z, 1.0, 0.87, 0.74, 0.7) * 0.6
+  + ell(x, y - 0.05, z, 1.02, 0.9, 0.8) * 0.4,
+  // a marshmallow: between a pillow and an egg</code></pre>
+  <p>Six parts pillow, four parts egg. The scarf is a second function, kept beside the body, so the page knows which points are wool and which are jelly.</p>
+  <p>Working all that out again for every pixel of every frame would be a lot to ask of a laptop. So each shape is worked out once, for a block of 64 by 64 by 64 points (48 on a narrow screen), and given to the graphics card as a small 3D picture. That happens in a worker, away from the page’s own thread. You can scroll and type while the light bulb is still being made.</p>
+
+  <h2>Turning into somebody else</h2>
+  <p>My first version blended one shape straight into the next. Half-way between a pencil and an alarm clock is nothing you’d want to meet. So now every change goes through a ball:</p>
+<pre class="gloss"><code>Object.assign(this, t &lt; 0.36
+  ? { a: from, b: "ball", mix: on(0.06, 0.25) }
+  : { a: "ball", b: to, mix: on(0.46, CHANGE) });</code></pre>
+  <p>It melts into a ball, turns round once and comes out as the next one, all in about three quarters of a second. The giant words behind it do the same trick. They’re distance fields too, so “Writer” can melt into “Timekeeper”.</p>
+
+  <figure>
+    <img src="/blog/change.webp" width="1440" height="540" alt="Three moments side by side: a jelly pencil on a green page, a ball while a new colour spreads out from it, and a jelly alarm clock on a blue-green page." loading="lazy">
+    <figcaption>Writer, ball, Timekeeper. The new colour spreads from wherever the jelly is standing.</figcaption>
+  </figure>
+
+  <h2>One canvas, real text</h2>
+  <p>Jelly bends what’s behind it. For that, the page’s colour and the giant words have to be in the same picture as the jelly, so one canvas draws all three and covers the whole window.</p>
+  <p>What you read lies on top of it as ordinary HTML. You can select it, search it, or have it read out to you. If your browser can’t do the 3D part, Monday’s icon stands in for the jelly and the page still says everything. If your system asks for less motion, the jelly holds still.</p>
+
+  <h2>Colours you can read</h2>
+  <p>Every job has its own colour, and the whole page puts it on. The same lightness for each of them sounds fair, until you get to yellow, which only looks like yellow when it’s light. So the closer a colour comes to yellow, the lighter the page and the jelly get. The text stays dark, and a small script goes through all twelve jobs and measures whether you can still read it.</p>
+
+  <h2>Two bugs I’ll remember</h2>
+  <h3>The washed-out droplets</h3>
+  <p>The little drops that fly round the jelly came out pale. Jelly gets its colour from how much of it the light has to cross, and a droplet is thin, so pale was correct. It still looked wrong next to the body. Now a droplet counts as thicker than it is. It’s one line, it’s a lie, and it looks right.</p>
+
+  <h3>The field that ate your words</h3>
+  <p>If you typed a job in the first seconds, the field wiped itself. This is the line that did it:</p>
+<pre class="gloss"><code>if (one !== hero.to) { hero.to = one; $("#job").value = ""; }
+// somebody else is listening now</code></pre>
+  <p>When you pull off a piece and pick it, the field talks to that piece, so it starts empty. Fair enough. But at the very start “nobody” was written as <code>undefined</code> on one side and <code>null</code> on the other. Those aren’t equal, so the page thought somebody new had arrived and cleared the field for them. The line is still there. Nobody is now called the same thing on both sides, and a test types into the field as soon as the page opens.</p>
+
+  <h2>The look isn’t the feeling</h2>
+  <p>My first version had the look, and it still felt wrong next to the page I’d seen.</p>
+  <p>Screenshots couldn’t tell me why, because the difference was in the motion. So I filmed both pages doing the same things, cut the films into strips of small pictures, and laid them side by side. Then it was plain:</p>
+  <ul>
+    <li>My changes were tied to the scroll. On the other page a change starts at a certain spot and then runs by its own clock.</li>
+    <li>My colours faded. Theirs flood out from the jelly with a wet, wobbly edge.</li>
+    <li>My headings were simply there. Theirs spring up letter by letter.</li>
+    <li>My page just opened. Theirs begins with a ball that splits into a ring of little ones and pulls itself together again.</li>
+  </ul>
+  <p>I went through it strip by strip, then button by button: pointed at, pressed, and reached with the keyboard.</p>
+
+  <!--@smooth-->
+
+  <h2>What I’d tell myself at the start</h2>
+  <ul>
+    <li>If it’s the feeling you’re after, film it.</li>
+    <li>Write the words first, in plain HTML. The jelly can come later.</li>
+    <li>When the physics is right and it looks wrong, bend the physics.</li>
+    <li>Type into your own page the moment it opens. Somebody will.</li>
+  </ul>
+  <p class="more"><a class="pill" href="{{root}}#top">Go and poke it</a> <a class="pill plain" href="{{root}}blog/how-monday-was-made/">Read how I made Monday</a></p>
+</article>
+</main>
+<!--@footer-->
+</body>
+</html>

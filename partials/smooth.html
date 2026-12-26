@@ -1,0 +1,13 @@
+<h2>Making it smooth</h2>
+  <p>Then the movement was right, and it still stuttered. While I scrolled, 22 frames in a hundred came late.</p>
+  <p>I blamed the graphics card, because of all that jelly. I timed it, and it needed about one thousandth of a second per frame. The jelly was never the problem. The page around it was.</p>
+  <ul>
+    <li><b>The colours.</b> Every element takes its colours from the top of the page. So when I changed them there, the browser went through all 750 elements again, in the middle of the jump: 19 thousandths of a second each time. Now only the parts near the window get the new colours. That takes 4.</li>
+    <li><b>The questions.</b> I moved something, then asked how wide it was, then moved the next thing. Every question made the browser lay out the page again just to answer me. Now all the questions come first, once per frame.</li>
+    <li><b>The late frame.</b> When a frame came late, the jelly carried on as if it hadn’t, so it moved in slow motion for a moment. Now it makes up the lost time in small steps.</li>
+  </ul>
+  <p>On the same laptop, 2 frames in a hundred come late now.</p>
+  <h3>The arrows that walked away</h3>
+  <p>One was hiding in plain sight. Click through the twelve jobs, and the arrow slipped out from under the mouse. Some jobs take three lines to describe and some take four, and everything below moved along with them. Now all twelve texts lie on top of each other, and you only see one. The longest decides how much room there is, so nothing moves any more.</p>
+  <h3>The menu that was early</h3>
+  <p>When the colour changes, it spreads from the jelly like a wave. The menu didn’t wait for it. For half a second an orange menu sat on a blue page. Now the menu and the scrollbar change at the moment the wave gets to them, and you can see it pass through the glass. The scrollbar is my own for the same reason: the browser’s one comes with a track, and the track never quite matched.</p>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" class="blog" style="--h: 285">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I made Monday, an assistant that uses your PC</title>
+<meta name="description" content="How Monday grew from a few web pages into a Windows app, how it’s put together, and seven things that went wrong, with what each one taught me.">
+<!--@head-->
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/blog.css">
+<script type="module" src="/src/blog.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the post</a>
+<!--@nav-->
+<main id="main">
+<article>
+  <header class="lead">
+    <h1>How I made Monday</h1>
+    <p>What it is, how it grew, how it’s put together, and seven times it was wrong in a way worth telling.</p>
+    <p class="byline">By the maker of Monday, <time datetime="2026-12-25">25 December 2026</time></p>
+  </header>
+
+  <figure>
+    <img src="/blog/line-up.webp" width="1440" height="810" alt="Monday’s line-up on the front page: the Operator, a violet jelly hand in a striped scarf, stands in the middle with its neighbours on both sides." loading="lazy">
+    <figcaption>Some of Monday’s twelve jobs, as this site draws them. The app itself is jelly-free.</figcaption>
+  </figure>
+
+  <h2>What it is</h2>
+  <p>Monday is a free assistant that lives on a Windows PC and uses it for you. You say or type a job. It opens the apps, clicks, types, reads the web, builds the file, or hands code to a coding agent.</p>
+  <p>Then it looks at the result. A chat box can tell you how to turn on Bluetooth. Monday turns it on, then asks Windows whether it’s really on.</p>
+
+  <h2>How it grew</h2>
+  <p>In September 2026 Monday was a few pages in a browser. In October those pages moved into a window of their own, then went away altogether for a native Windows one. Four days later that was replaced too, by the window and the notch it has now.</p>
+  <p>So the front was rebuilt three times in one month. The part behind it, the part that does the work, stayed. The first commit in the public code is from 29 October 2026, and the phone app was already in it. Meetings came in November. Version 0.4.1 is from 24 December.</p>
+  <p>The bigger decisions each got a short note: what was wrong, what I chose, what it costs. There are more than sixty of them now, and most of this post comes from there.</p>
+
+  <h2>How it’s put together</h2>
+  <dl>
+    <dt>The core</dt>
+    <dd>A Python program that runs in the background and answers only the PC it’s on. Chats, tasks and settings sit in one database there.</dd>
+    <dt>The notch and the window</dt>
+    <dd>The slim notch at the top of the screen and the window behind it only show what the core reports. If the core doesn’t know, they say so.</dd>
+    <dt>The voice</dt>
+    <dd>The PC itself listens for “Okay Monday”. Google’s recognizer reads the words after it, unless you switch to Whisper, which stays on the PC.</dd>
+    <dt>The phone app</dt>
+    <dd>An Android app that pairs with the PC once. It comes in through a second, much smaller door that’s shut until you open it.</dd>
+    <dt>The rules</dt>
+    <dd>Every job goes past plain code first. Safe steps run, risky ones wait for your yes, a few never run. An AI can suggest a step or ask for one more yes, but it can’t wave anything through.</dd>
+  </dl>
+
+  <h2>Seven things that went wrong</h2>
+
+  <h3>1. “How are you?” took a minute</h3>
+  <p>In November a reply could take anything from 22 to 95 seconds, even to “How are you?”.</p>
+  <p>The AI that answered in the end was often quick. The wait came before it. Monday first tried a few AIs that couldn’t answer any more: signed out, used up or retired. Ten minutes later it had forgotten, and tried them all again. It also made one extra AI call before every chat, and that call had been failing for days.</p>
+  <p>Now an AI that failed goes behind the ones that work, and the extra call has a time limit. In December I found the same mistake once more: some replies waited 11 to 15 seconds for lists of models they didn’t need. That wait is 0.2 seconds now, or 1.5 right after a start.</p>
+  <p class="learned"><b>What I learned:</b> time everything around the answer, not only the answer.</p>
+
+  <h3>2. It took orders from a video</h3>
+  <p>One afternoon a video was playing in the room. Monday listened along and took it for a list of orders, about thirty of them.</p>
+  <p>The setting that makes it wait for its name was off. A second rule should have kept it out of room talk, but that rule was a list of the kinds of request to ignore. Every skill added since had walked straight past it.</p>
+  <p>The rule now works the other way round. With that setting off, an exact command still counts, and so does a sentence that starts with Monday’s name. Everything else the room says is left alone, whichever skill it would have used.</p>
+  <p class="learned"><b>What I learned:</b> list what may come in. A list of what must stay out is old by the next feature.</p>
+
+  <h3>3. “Open WhatsApp” opened Word</h3>
+  <p>What Monday had heard began with “open Word”. It did its best with that.</p>
+  <p>A small speech model on the PC listens for the name, and a better reader takes the words after it. But when I said it all in one breath, the whole phrase stayed with the small one. The reason was a privacy rule: nothing said before the name leaves the PC. It had been applied to the words after the name as well.</p>
+  <p>A phrase that opens with the name now goes to the better reader. While Monday waits for its name, what the room says before it still stays on the PC.</p>
+  <p class="learned"><b>What I learned:</b> write a privacy rule for exactly what it protects. One step wider, and something else breaks where nobody looks.</p>
+
+  <h3>4. Pause, play, pause, play</h3>
+  <p>Asked to carry on with a video, Monday found it and then pressed Pause and Play in turn, ten times, until I stopped it.</p>
+  <p>The button says “Pause” while the video is playing. A button tells you what it will do, not how things are. The AI saw only the button, took “Pause” for the next step and pressed it. Then the button said “Play”, so it pressed that too.</p>
+  <p>Now Monday asks the player, or Windows, what is really playing. And it never presses that button a third time in a row.</p>
+  <p class="learned"><b>What I learned:</b> give an AI the state of things, not just their labels.</p>
+
+  <h3>5. An agent could have pressed Approve</h3>
+  <p>Risky steps wait for a click on Approve. While testing I saw the hole: Monday hands some work to an agent that uses the screen, and that agent can click on anything. Approve is a thing.</p>
+  <p>Monday’s own hands had always kept off Monday’s own window. The agent’s clicks took another road, where nobody checked.</p>
+  <p>Now the place where each of that agent’s clicks lands is looked up first. If it’s Monday’s own window, the click is refused. If Monday can’t tell, it’s refused too.</p>
+  <p class="learned"><b>What I learned:</b> a question only protects you if the one asking can’t answer it.</p>
+
+  <figure>
+    <img src="/blog/approve.webp" width="1440" height="810" alt="A card asks whether to move 14 old installers to the Recycle Bin, with the buttons Approve and Deny. The Doorman, a blue jelly padlock, stands under it." loading="lazy">
+    <figcaption>The question, as this site plays it. In the app’s window it’s a card with the same two buttons.</figcaption>
+  </figure>
+
+  <h3>6. The message that was sent and looked unsent</h3>
+  <p>Monday wrote a message in the browser and sent it. Then it looked, and the message still seemed to be sitting in the box.</p>
+  <p>Another window was lying on top. A browser that’s covered stops drawing, so what Monday read was the page as it had been a moment earlier.</p>
+  <p>Now it brings the window to the front before it judges anything, and a step that did go out is never reported as nothing done.</p>
+  <p class="learned"><b>What I learned:</b> before you trust what you see, make sure it’s from now.</p>
+
+  <h3>7. Every check was green, and the start-up was gone</h3>
+  <p>For two days in December Monday didn’t start two of its helpers, and didn’t bring them back when they stopped. Every one of its self-checks passed.</p>
+  <p>A new function had been given a name that was already taken in the same file. Python keeps the last one and says nothing. The one it threw away was the start-up, and the watchdog went with it.</p>
+  <p>The new function got another name, and one more check now fails whenever a name is used twice in one place.</p>
+  <p class="learned"><b>What I learned:</b> a green check only proves what it checks. After a restart, read the log too.</p>
+
+  <h2>Where it stands</h2>
+  <p>Monday 0.4.1 is out and it’s free. The installer isn’t code-signed yet, so Windows warns you about it, and I’ve built and tested it on Windows 11 only. The source is <a href="https://github.com/bhavye-thakkar/monday" target="_blank" rel="noopener">public on GitHub</a> if you’d like to look before you run it.</p>
+  <p class="more"><a class="pill" href="{{root}}blog/how-the-jelly-page-was-made/">Next: how I made the jelly</a> <a class="pill plain" href="{{root}}#jobs">See the twelve jobs</a></p>
+</article>
+</main>
+<!--@footer-->
+</body>
+</html>

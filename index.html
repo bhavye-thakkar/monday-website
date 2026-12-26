@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monday: free AI assistant for Windows that uses your PC</title>
+<meta name="description" content="Say it or type it, and Monday does it on your PC. A free AI voice assistant that opens apps, clicks, types and takes minutes, and asks before anything risky.">
+<!--@head-->
+<script>{ const c = document.documentElement.classList; c.add("js"); if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) c.add("open"); setTimeout(() => c.add("open"), 9000); }</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="nav gloss">
+  <a class="brand" href="#top"><img src="/icon.png" alt="" width="34" height="34">Monday</a>
+  <nav aria-label="Page">
+    <i id="marker" aria-hidden="true"></i>
+    <a href="#jobs">What it can be</a>
+    <a href="#day">A day with Monday</a>
+    <a href="#crew">The crew</a>
+    <a href="#say">Your say</a>
+    <a href="#ask">Questions</a>
+    <a href="blog/">Blog</a>
+  </nav>
+  <a class="pill small gloss" href="#get">Download</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" data-scene>
+    <div class="lead">
+      <h1>Let Monday do it.</h1>
+      <p>Monday lives on your Windows PC and uses it for you. <br>Say the job, and it turns into whoever can do it.</p>
+    </div>
+    <div class="scene">
+      <p class="word" data-word aria-hidden="true">Monday</p>
+      <div class="slot" data-slot="hero"></div>
+    </div>
+    <div class="foot">
+      <p class="fine">Free for Windows.<br>Version 0.4.1</p>
+      <div class="try">
+        <p id="hint" role="status">Squish it. Tug hard enough and a helper splits off.</p>
+        <form class="bar gloss" id="try">
+          <label for="job">Okay Monday,</label>
+          <input id="job" name="job" type="text" autocomplete="off" maxlength="40" placeholder="open Notepad">
+          <button type="button" id="merge" hidden>All back</button>
+          <button>Go</button>
+        </form>
+      </div>
+      <div class="knobs">
+        <button id="pause" aria-pressed="false" aria-label="Pause the motion"><svg viewBox="0 0 24 24"><path class="on" d="M9 6v12M15 6v12"/><path class="off" d="M9 6l9 6-9 6z"/></svg></button>
+        <button id="sound" aria-pressed="false" aria-label="Turn the sounds on"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/><path class="on" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="jobs" id="jobs" data-scene>
+    <h2>Twelve jobs. Same scarf.</h2>
+    <div class="track" id="track" role="group" aria-label="Monday's twelve jobs">
+      <p class="word" data-word aria-hidden="true">Operator</p>
+      <div class="slot" data-slot="jobs"></div>
+    </div>
+    <div class="pick">
+      <button class="round gloss" id="prev" aria-label="Previous job"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <p id="line" aria-live="polite"></p>
+      <button class="round gloss" id="next" aria-label="Next job"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+    <button class="pill gloss" id="more">Open the Operator</button>
+    <p class="fine">Click anyone for their whole story. Pull the row sideways to meet the rest, or <a href="#job">say it in your own words</a>.</p>
+  </section>
+
+  <section class="day" id="day">
+    <div class="lead">
+      <h2>One Monday, start to finish.</h2>
+      <p class="rise">Nine to six at a desk like yours. You say the line in the dark bubble. Monday does the rest.</p>
+    </div>
+
+    <article data-scene>
+      <div class="scene"><p class="word" data-word aria-hidden="true">9am</p><div class="slot" data-slot="reader"></div></div>
+      <div class="tell rise">
+        <p class="said gloss">Summarize this for me.<i class="think" aria-hidden="true"></i></p>
+        <h3>Monday turns into a reader.</h3>
+        <p>Drag a PDF up to the notch at the top of your screen and let go. Monday reads its own copy and answers right there, so no new window opens.</p>
+        <p><b>You get</b> the short version, and your file exactly as it was.</p>
+      </div>
+    </article>
+
+    <article class="flip" data-scene>
+      <div class="scene"><p class="word" data-word aria-hidden="true">11am</p><div class="slot" data-slot="researcher"></div></div>
+      <div class="tell rise">
+        <p class="said gloss">What’s new in home batteries?<i class="think" aria-hidden="true"></i></p>
+        <h3>Monday picks up the magnifying glass.</h3>
+        <p>It searches the web and reads the pages themselves. When you ask for the latest, it brings today’s headlines with their dates.</p>
+        <p><b>You get</b> an answer with its sources numbered underneath.</p>
+      </div>
+    </article>
+
+    <article data-scene>
+      <div class="scene"><p class="word" data-word aria-hidden="true">2pm</p><div class="slot" data-slot="notetaker"></div></div>
+      <div class="tell rise">
+        <p class="said gloss">Start the minutes.<i class="think" aria-hidden="true"></i></p>
+        <h3>Monday turns into a note-taker.</h3>
+        <p>It listens through your microphone, your speakers or both, and keeps the voices apart. No bot joins your call.</p>
+        <p><b>You get</b> decisions and action items, each tied to the line where somebody said it.</p>
+      </div>
+    </article>
+
+    <article class="flip" data-scene>
+      <div class="scene"><p class="word" data-word aria-hidden="true">4pm</p><div class="slot" data-slot="foreman"></div></div>
+      <div class="tell rise">
+        <p class="said gloss">Ask Codex to fix the failing test.<i class="think" aria-hidden="true"></i></p>
+        <h3>Monday turns into a foreman.</h3>
+        <p>The coding agent does the typing. Monday follows every change and reads the test output itself. “All done” is not proof.</p>
+        <p><b>You get</b> what really changed, even the parts the agent forgot to mention.</p>
+      </div>
+    </article>
+
+    <article data-scene>
+      <div class="scene"><p class="word" data-word aria-hidden="true">6pm</p><div class="slot" data-slot="courier"></div></div>
+      <div class="tell rise">
+        <p class="said gloss">Is it finished yet?<i class="think" aria-hidden="true"></i></p>
+        <h3>Monday turns into a courier.</h3>
+        <p>Pair your Android phone once. From the sofa you can send a job, watch the PC’s screen, fetch a file, or answer a question that’s waiting for you.</p>
+        <p><b>You get</b> your PC in your pocket, while the work stays at your desk.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="crew" id="crew">
+    <div class="pin" data-scene>
+      <div class="tell">
+        <h2>Big job?<br>It calls the crew.</h2>
+        <ol id="steps">
+          <li class="now"><h3>Say all of it.</h3><p>One breath is fine. Monday works out which jobs are in there and what order they go in.</p></li>
+          <li><h3>Everyone gets a part.</h3><p>Parts that don’t need each other can run side by side. The ones that do wait their turn.</p></li>
+          <li><h3>One answer comes back.</h3><p>Each step is checked before it counts. If one fails, Monday stops there and tells you.</p></li>
+        </ol>
+      </div>
+      <div class="scene">
+        <p class="said gloss" id="order"><span>Look up e-bikes, write it up in Word, open it. And an alarm for six!</span><i class="think" aria-hidden="true"></i></p>
+        <div class="slot" data-slot="monday" data-hue="-250"></div>
+        <ul class="mates" aria-label="The crew for this job">
+          <li data-mate="researcher"><b>Researcher</b>reads up on e-bikes</li>
+          <li data-mate="writer"><b>Writer</b>builds the Word file</li>
+          <li data-mate="operator"><b>Operator</b>opens it on your screen</li>
+          <li data-mate="timekeeper"><b>Timekeeper</b>sets six o’clock</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="say" id="say" data-scene>
+    <div class="scene">
+      <div class="card gloss" id="card" role="group" aria-label="Try an approval">
+        <p id="question" aria-live="polite">Move 14 old installers to the Recycle Bin?</p>
+        <div><button class="pill" id="yes">Approve</button><button class="pill plain" id="no">Deny</button></div>
+        <i class="think" aria-hidden="true"></i>
+      </div>
+      <div class="slot" data-slot="doorman"></div>
+    </div>
+    <div class="tell">
+      <h2>Nothing risky without you.</h2>
+      <dl>
+        <dt class="rise">Safe steps just run.</dt><dd class="rise">Opening an app, reading a page, playing a song.</dd>
+        <dt class="rise">Risky ones ask, every time.</dt><dd class="rise">Deleting, installing, paying, sending. Fixed rules decide what’s risky. An AI can add a stop, never take one away.</dd>
+        <dt class="rise">Some never happen.</dt><dd class="rise">Monday won’t type your passwords, wipe a drive or touch Windows Security.</dd>
+        <dt class="rise">One key stops it.</dt><dd class="rise">Press Esc in Monday’s window, and every running task ends.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ask" id="ask" data-scene>
+    <h2>Fair questions.</h2>
+    <div class="side">
+      <div class="scene"><p class="word" data-word aria-hidden="true">Huh?</p><div class="slot" data-slot="question"></div></div>
+    </div>
+    <div class="answers">
+      <details class="gloss" name="ask" open><summary>Will there be jelly on my screen?</summary><p>No. On your PC, Monday is a slim notch at the top of the screen, a window, and a small pet if you want one. The jelly only lives here.</p></details>
+      <details class="gloss" name="ask"><summary>What does it cost?</summary><p>Monday is free. It thinks with the AI models you connect, and it tries Ollama’s free cloud models first. Those have limits of their own, and paid models bill you directly.</p></details>
+      <details class="gloss" name="ask" id="leaves"><summary>What leaves my PC?</summary><p>Your chats, tasks and settings stay in one database on your PC. What you ask goes to the AI you chose to answer it. If you add a key for Jev, an optional helper that sorts requests, your requests go there too. When you talk, Google’s recognizer reads your words unless you switch to Whisper, which runs on your PC.</p></details>
+      <details class="gloss" name="ask"><summary>What do I need to run it?</summary><p>A 64-bit PC with Windows 10 or 11, and at least one AI for Monday to think with, such as Ollama. The download is 117 MB. Voice typing (268 MB) and meeting notes (516 MB more) are fetched when you ask for them. It was built and tested on Windows 11.</p></details>
+      <details class="gloss" name="ask" id="warn"><summary>Why does Windows warn me?</summary><p>The installer isn’t code-signed yet, so SmartScreen says the publisher is unknown. Choose More info, then Run anyway. The source code is <a href="https://github.com/bhavye-thakkar/monday" target="_blank" rel="noopener">public on GitHub</a> if you’d like to look first.</p></details>
+      <details class="gloss" name="ask"><summary>Which coding agents does it know?</summary><p>Claude Code, Codex, Gemini CLI, Kilo Code and Grok Build. You install them and sign in yourself, and Monday uses the ones it finds.</p></details>
+      <details class="gloss" name="ask"><summary>Does the jelly ever run out?</summary><p>After six helpers, yes. Tap a helper and it takes the next job. Drag it home to the big one, or press All back, and Monday is whole again.</p></details>
+    </div>
+  </section>
+
+  <section class="get" id="get" data-scene>
+    <div class="lead">
+      <h2>Put Monday to work.</h2>
+      <p class="rise">Free, for 64-bit Windows 10 and 11. <br>Tell it what you’d like to start with.</p>
+    </div>
+    <p class="word mark" data-word aria-hidden="true">M<span class="o">o<span class="slot" data-slot="get"></span></span>nday</p>
+    <div class="try">
+      <p class="touch" aria-live="polite">It’s a Windows app. Copy the link for your PC: <button class="link copy">Copy</button></p>
+      <p class="mouse" aria-live="polite">Windows will warn you first. <a href="#warn">Here’s why.</a> Prefer the link? <button class="link copy">Copy</button></p>
+      <div class="bar gloss">
+        <label for="start">Start with</label>
+        <input id="start" type="text" autocomplete="off" maxlength="40" placeholder="open Notepad">
+        <a class="go" href="https://github.com/bhavye-thakkar/monday/releases/download/v0.4.1/Monday-0.4.1.msi">Download</a>
+      </div>
+      <p class="fine">Version 0.4.1, 117 MB. Already have it? <a href="https://bhavye.vercel.app/downloads/monday-companion-0.4.0.apk">Get the Android app</a>, 18 MB.</p>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+
+<dialog id="sheet" aria-label="One of Monday's jobs">
+  <div class="scene" data-scene>
+    <p class="word" data-word aria-hidden="true">Monday</p>
+    <div class="slot" data-slot="sheet"></div>
+  </div>
+  <div class="page">
+    <!--@details-->
+    <div class="turn">
+      <button class="round gloss" id="before" aria-label="Previous job"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <a class="pill gloss" href="#get">Download<span class="roomy"> Monday</span></a>
+      <button class="round gloss" id="after" aria-label="Next job"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <button class="round gloss" id="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

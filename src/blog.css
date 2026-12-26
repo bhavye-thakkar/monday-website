@@ -1,0 +1,56 @@
+/* The blog wears the front page's pale colours and its type, set for reading. No canvas here.
+   --h is the hue: on <html> for a whole post, on a card for that card. */
+.blog, .blog .post {
+  --bg: oklch(0.915 0.032 var(--h, 22)); --hi: oklch(0.99 0.008 var(--h, 22)); --word: oklch(0.955 0.03 var(--h, 22));
+  --ink: oklch(0.25 0.085 var(--h, 22)); --pill: oklch(0.31 0.115 var(--h, 22)); --soft: oklch(0.875 0.075 var(--h, 22));
+  --bead: oklch(0.54 0.235 var(--h, 22)); --bead2: oklch(0.82 0.145 var(--h, 22));
+}
+.blog .nav nav a[aria-current] { background: var(--soft); }
+.blog main { padding: clamp(6.5rem, 12vw, 9rem) var(--edge) 6rem; font-size: 1.055rem; line-height: 1.6; overflow-wrap: break-word; }
+.blog main h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); }
+.blog main .byline { font-size: 1rem; } .byline time { white-space: nowrap; }
+
+/* a post: one column of about 65 characters; the title and the pictures may go wider */
+.blog main article { display: block; min-height: 0; max-width: 50rem; margin-inline: auto; padding: 0; }
+.blog article > * { max-width: 35rem; margin-inline: auto; }
+.blog article > .lead, .blog article > figure { max-width: none; }
+.blog article > :is(p, ul, dl, pre) { margin-block: 1.1rem 0; }
+.blog article > h2 { margin-block: 4.2rem 0; font-size: clamp(1.9rem, 3.8vw, 2.7rem); }
+.blog article > h3 { margin-block: 3rem 0; font-size: clamp(1.4rem, 2.4vw, 1.7rem); line-height: 1.15; }
+.blog article > figure { margin-block: 3rem; }
+.blog article > .lead + figure { margin-block: 3rem 3.4rem; }
+.blog main dd { max-width: none; }
+.blog article li { position: relative; padding-left: 2rem; }
+.blog article li + li { margin-top: 0.7rem; }
+.blog article li::before { content: ""; position: absolute; left: 0; top: 0.32em; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 13%, transparent 20%), radial-gradient(circle at 68% 74%, var(--bead2), var(--bead) 62%); }
+.blog .learned { padding: 0.95rem 1.4rem 1.05rem; border-radius: 1.6rem; background: var(--soft); }
+.blog .learned b { font-size: 1.08em; }
+
+.blog main img { display: block; width: 100%; height: auto; border-radius: 2.2rem; background: var(--soft); }
+.blog figcaption { text-wrap: balance; max-width: 35rem; margin: 0.9rem auto 0; text-align: center; font-size: 1rem; line-height: 1.4; }
+
+.blog code { padding: 0.1em 0.35em; border-radius: 0.4em; background: var(--soft); font: 500 0.88em/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; }
+.blog pre { --shine: rgb(255 255 255 / 0.55); --glow: oklch(from var(--bg) 0.64 0.2 h); padding: 1.8rem 1.6rem 1.7rem; border-radius: 1.8rem; background: linear-gradient(var(--pill), var(--ink) 55%, var(--pill)); color: #fff; font-size: 0.83rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.blog pre code { padding: 0; background: none; font-size: 1em; line-height: 1.6; }
+
+.blog article > .more { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 3.5rem; }
+.blog .more .pill { white-space: normal; }
+
+/* the list: each post is a slab of jelly in its own hue */
+.blog .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; max-width: 66rem; margin: 3.5rem auto 0; }
+.blog .post { padding: 1.5rem 1.5rem 2.3rem; border-radius: 3rem 2.6rem 3.3rem 2.5rem; color: var(--ink); background: linear-gradient(oklch(0.88 0.08 var(--h, 22)), oklch(0.8 0.115 var(--h, 22)));
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45), inset 0 -2.2rem 3rem -2rem oklch(0.64 0.2 var(--h, 22) / 0.55), 0 1.8rem 3rem -1.75rem oklch(0.45 0.15 var(--h, 22) / 0.6); transition: scale 0.6s var(--boing); }
+.blog .post:hover { scale: 1.018 0.985; }
+.blog .post:active { scale: 1.035 0.96; transition-duration: 0.07s; }
+.blog .post > :not(img) { margin: 0.7rem 0.6rem 0; }
+.blog .post h2 { margin-top: 1.5rem; font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.blog .post a { text-decoration: none; }
+.blog .post a::after { content: ""; position: absolute; inset: 0; }              /* the whole card is the link */
+.blog .post a:focus-visible { outline: 0; }
+.blog .post:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+@media (max-width: 560px) {
+  .blog main img { border-radius: 1.5rem; }
+  .blog .post { padding: 1.1rem 1.1rem 1.9rem; border-radius: 2.3rem 2rem 2.5rem 1.9rem; }
+  .blog pre { padding: 1.6rem 1.2rem 1.5rem; font-size: 0.76rem; }
+}
