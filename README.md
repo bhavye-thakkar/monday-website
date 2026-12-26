@@ -49,3 +49,7 @@ When a new version of Monday comes out, change the version, the sizes and the do
 ## Thanks
 
 The look and the way it moves were inspired by a jelly landing page on [21st.dev](https://21st.dev). The site uses [three.js](https://threejs.org), a routine adapted from Mapbox's [tiny-sdf](https://github.com/mapbox/tiny-sdf), the fonts Bagel Fat One and Figtree, and [Vite](https://vite.dev) to build it. Their licences are in [`public/licences.txt`](public/licences.txt).
+
+## Licence
+
+[MIT](LICENSE). The open-source parts listed above keep their own licences.
